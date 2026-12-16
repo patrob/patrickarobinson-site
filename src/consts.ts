@@ -2,7 +2,7 @@
 // You can import this data from anywhere in your site by using the `import` keyword.
 
 export const SITE_TITLE = 'Patrick Robinson';
-export const SITE_DESCRIPTION = 'Software engineer and AI enthusiast building practical agent systems. I coach teams and build agents. Here\'s what actually works.';
+export const SITE_DESCRIPTION = 'Patrick Robinson is a software engineer who builds with AI coding agents. Articles, talks, and slides on agentic engineering and software factories.';
 
 export const NAV_ITEMS = [
   { label: 'Home', href: '/' },

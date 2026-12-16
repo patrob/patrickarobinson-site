@@ -1,6 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import HomeLayout from '../layouts/HomeLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+const recentPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
 ---
 
 <HomeLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
@@ -13,29 +19,33 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
           </h1>
 
           <p class="bio">
-            A software engineer and AI enthusiast building agentic systems,
-            multi-agent frameworks, and sharing discoveries from the frontier of
-            AI-powered development.
+            I'm a software engineer who builds with AI coding agents. Lately
+            that means software factories: a loop that plans, builds, checks,
+            and ships code, with a gate between each step.
           </p>
 
           <p class="bio-secondary">
-            I'm deeply passionate about the convergence of AI and software
-            engineering. How do we leverage LLMs and autonomous agents to 10x
-            developer productivity? What does it look like to build AI-native
-            applications that fundamentally change how we create software? How do we
-            make sophisticated AI capabilities accessible to every developer?
+            I write up what's working and what isn't, and I talk about it at
+            meetups like Alamo Agents in San Antonio. Here's the latest.
           </p>
 
-          <p class="bio-secondary">
-            Currently exploring the cutting edge of agentic engineering, I
-            specialize in building modern web applications while pioneering
-            AI-assisted development tools. My work spans full-stack engineering,
-            cloud infrastructure, and experimental multi-agent systems. I share
-            insights across my projects, contribute to the AI development community,
-            and actively engage with the emerging field of
-            agentic coding where autonomous systems augment human creativity to
-            build software that makes a meaningful difference.
-          </p>
+          <nav class="recent" aria-label="Recent writing and talks">
+            <ul class="recent-list">
+              {recentPosts.map((post) => (
+                <li>
+                  <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                  <span class="recent-date"><FormattedDate date={post.data.pubDate} /></span>
+                </li>
+              ))}
+            </ul>
+            <p class="recent-more">
+              <a href="/blog">All articles</a>
+              <span aria-hidden="true">·</span>
+              <a href="/speaking">Talks and slides</a>
+              <span aria-hidden="true">·</span>
+              <a href="/books">Co-Habitat, the book</a>
+            </p>
+          </nav>
         </div>
 
         <div class="profile-section">
@@ -132,6 +142,51 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
     color: #666;
     line-height: 1.6;
     margin-bottom: 1.25rem;
+  }
+
+  .recent {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+  }
+
+  .recent-list {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .recent-list a,
+  .recent-more a {
+    color: #333;
+    text-decoration: none;
+  }
+
+  .recent-list a:hover,
+  .recent-more a:hover,
+  .recent-list a:focus-visible,
+  .recent-more a:focus-visible {
+    color: #2b6cb0;
+    text-decoration: underline;
+  }
+
+  .recent-date {
+    display: block;
+    font-size: 0.875rem;
+    color: #666;
+  }
+
+  .recent-more {
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0;
+  }
+
+  .recent-more span {
+    margin: 0 0.4rem;
   }
 
   .profile-section {
