@@ -29,7 +29,7 @@ const recentPosts = (await getCollection('blog'))
             meetups like Alamo Agents in San Antonio. Here's the latest.
           </p>
 
-          <nav class="recent" aria-label="Recent writing and talks">
+          <nav class="recent" aria-label="Recent writing">
             <ul class="recent-list">
               {recentPosts.map((post) => (
                 <li>
@@ -147,7 +147,7 @@ const recentPosts = (await getCollection('blog'))
   .recent {
     margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--color-border);
   }
 
   .recent-list {
@@ -161,15 +161,18 @@ const recentPosts = (await getCollection('blog'))
 
   .recent-list a,
   .recent-more a {
-    color: #333;
-    text-decoration: none;
+    color: var(--color-text-primary);
+  }
+
+  .recent-more a {
+    text-decoration: underline;
   }
 
   .recent-list a:hover,
   .recent-more a:hover,
   .recent-list a:focus-visible,
   .recent-more a:focus-visible {
-    color: #2b6cb0;
+    color: var(--color-primary);
     text-decoration: underline;
   }
 
