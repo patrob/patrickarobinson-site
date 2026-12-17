@@ -19,14 +19,11 @@ const recentPosts = (await getCollection('blog'))
           </h1>
 
           <p class="bio">
-            I'm a software engineer who builds with AI coding agents. Lately
-            that means software factories: a loop that plans, builds, checks,
-            and ships code, with a gate between each step.
+            Software engineer with over 15 years of experience, now focused on agentic and forward-deployed engineering. I'm a certified Claude developer and build agent systems that hold up in real work.
           </p>
 
           <p class="bio-secondary">
-            I write up what's working and what isn't, and I talk about it at
-            meetups like Alamo Agents in San Antonio. Here's the latest.
+            I also coach individuals and teams on setting up personal or business agents and owning the process end to end, from everyday workflows to building and running your own site. I speak at conferences and meetups, and I run <a href="https://alamoagents.org">Alamo Agents</a> in San Antonio.
           </p>
 
           <nav class="recent" aria-label="Recent writing">
@@ -142,6 +139,23 @@ const recentPosts = (await getCollection('blog'))
     color: #666;
     line-height: 1.6;
     margin-bottom: 1.25rem;
+  }
+
+  .bio-secondary a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .bio-secondary a:hover,
+  .bio-secondary a:focus-visible {
+    color: var(--color-primary-dark);
+  }
+
+  .bio-secondary a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 
   .recent {
