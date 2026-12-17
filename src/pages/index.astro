@@ -1,6 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import HomeLayout from '../layouts/HomeLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+const recentPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
 ---
 
 <HomeLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
@@ -13,29 +19,30 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
           </h1>
 
           <p class="bio">
-            A software engineer and AI enthusiast building agentic systems,
-            multi-agent frameworks, and sharing discoveries from the frontier of
-            AI-powered development.
+            Software engineer with over 15 years of experience, now focused on agentic and forward-deployed engineering. I'm a certified Claude developer and build agent systems that hold up in real work.
           </p>
 
           <p class="bio-secondary">
-            I'm deeply passionate about the convergence of AI and software
-            engineering. How do we leverage LLMs and autonomous agents to 10x
-            developer productivity? What does it look like to build AI-native
-            applications that fundamentally change how we create software? How do we
-            make sophisticated AI capabilities accessible to every developer?
+            I also coach individuals and teams on setting up personal or business agents and owning the process end to end, from everyday workflows to building and running your own site. I speak at conferences and meetups, and I run <a href="https://alamoagents.org">Alamo Agents</a> in San Antonio.
           </p>
 
-          <p class="bio-secondary">
-            Currently exploring the cutting edge of agentic engineering, I
-            specialize in building modern web applications while pioneering
-            AI-assisted development tools. My work spans full-stack engineering,
-            cloud infrastructure, and experimental multi-agent systems. I share
-            insights across my projects, contribute to the AI development community,
-            and actively engage with the emerging field of
-            agentic coding where autonomous systems augment human creativity to
-            build software that makes a meaningful difference.
-          </p>
+          <nav class="recent" aria-label="Recent writing">
+            <ul class="recent-list">
+              {recentPosts.map((post) => (
+                <li>
+                  <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                  <span class="recent-date"><FormattedDate date={post.data.pubDate} /></span>
+                </li>
+              ))}
+            </ul>
+            <p class="recent-more">
+              <a href="/blog">All articles</a>
+              <span aria-hidden="true">·</span>
+              <a href="/speaking">Talks and slides</a>
+              <span aria-hidden="true">·</span>
+              <a href="/books">Co-Habitat, the book</a>
+            </p>
+          </nav>
         </div>
 
         <div class="profile-section">
@@ -115,7 +122,7 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
   }
 
   .name-highlight {
-    color: #4299E1;
+    color: var(--color-primary);
     font-weight: 600;
   }
 
@@ -132,6 +139,78 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
     color: #666;
     line-height: 1.6;
     margin-bottom: 1.25rem;
+  }
+
+  .bio-secondary a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .bio-secondary a:hover,
+  .bio-secondary a:focus-visible {
+    color: var(--color-primary-dark);
+  }
+
+  .bio-secondary a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .recent {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .recent-list {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .recent-list a,
+  .recent-more a {
+    color: var(--color-text-primary);
+  }
+
+  .recent-list a {
+    display: inline-block;
+    padding: 6px 0;
+  }
+
+  .recent-more a {
+    display: inline-block;
+    padding: 6px 0;
+    text-decoration: underline;
+  }
+
+  .recent-list a:hover,
+  .recent-more a:hover,
+  .recent-list a:focus-visible,
+  .recent-more a:focus-visible {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .recent-date {
+    display: block;
+    font-size: 0.875rem;
+    color: #666;
+  }
+
+  .recent-more {
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0;
+  }
+
+  .recent-more span {
+    margin: 0 0.4rem;
   }
 
   .profile-section {
@@ -200,6 +279,10 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
     .bio-section {
       max-width: 100%;
+    }
+
+    .profile-section {
+      order: -1;
     }
 
     .greeting {
